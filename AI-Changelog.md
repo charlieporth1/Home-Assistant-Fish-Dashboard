@@ -2,6 +2,16 @@
 
 Changes made by Claude (AI), newest first.
 
+## 1.3.0 (2026-12-14): Works on phones
+
+**Request:** Make both dashboards work on mobile.
+
+- All 7 days of scores fit on a phone screen; scores, buttons and the date box are larger for fingers.
+- Sliding a finger across the hourly chart picks the hour. Sliding up or down still scrolls the page.
+- On narrow screens, UV numbers and wind arrows show for every other hour so they do not overlap.
+- **Testing:** card and installer tests pass. In a local Home Assistant, the page was checked at 375 pixels, with checks at 320 and 430, sideways and desktop widths. Scrolling, sliding and tapping were tested with simulated touches in Chrome, not on a real phone.
+- **Deployed** to the server on 2026-12-14 with one restart for both dashboards. The live page was not viewed while signed in.
+
 ## 1.2.0 (2026-12-13): UV and wind direction
 
 **Request:** Add UV indicators and wind direction to both fishing dashboards.

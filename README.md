@@ -30,6 +30,7 @@ Pick a place, a fish and a day. The arrows move one day, the date box jumps to a
 - **Future:** about 6 days. Google covers the first 24 hours; after that the National Weather Service forecast leaves out cloud, rain amount and air pressure, so those are estimated and the chart says so.
 - **UV and wind direction:** shown for this moment, under every hour, and for the hour you select. Arrows point the way the wind blows. Neither changes the score, because Fishing Assistant's formula does not use them.
 - Hourly UV is forecast for the first 24 hours only. After that the chart gives the day's highest UV instead.
+- **On a phone:** slide a finger across the chart to move through the hours; sliding up or down scrolls the page. UV numbers and wind arrows show for every other hour.
 - A day when the recorded weather never changed (October 4, 2026 here) gets a warning: its sensors were probably stuck.
 - Fishing Assistant publishes only daily averages. The chart repeats its formula for each hour, and the tests compare it with Fishing Assistant's own output. The weather comes from your own weather entities rather than Open-Meteo, so a day's hours may not average to exactly its daily score.
 - Past scores are recalculated from what the weather was. They are not the forecast shown at the time.

@@ -7,7 +7,7 @@
  *
  * No network requests of its own: everything comes from Home Assistant.
  */
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -76,7 +76,7 @@ const STYLE = `
 :host{display:block;container-type:inline-size}
 ha-card{padding:16px;color:var(--primary-text-color);box-sizing:border-box;height:100%}
 h2{font-size:16px;font-weight:500;margin:0 0 12px;display:flex;gap:8px;align-items:center}
-h2 .count{margin-left:auto;font-size:12px;font-weight:400;color:var(--secondary-text-color)}
+h2 .count{margin-left:auto;flex:none;white-space:nowrap;font-size:12px;font-weight:400;color:var(--secondary-text-color)}
 ha-icon{--mdc-icon-size:20px;color:var(--secondary-text-color);flex:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px;border-radius:4px}
@@ -103,6 +103,19 @@ tbody th{font-weight:400}
 .fish .s.good{font-weight:700;outline:2px solid var(--primary-text-color);outline-offset:-2px}
 .scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:12px;color:var(--secondary-text-color)}
 .scale i{width:96px;height:10px;border-radius:4px;background:linear-gradient(90deg,transparent,color-mix(in srgb,#2a78d6 60%,transparent));border:1px solid var(--divider-color)}
+/* Phones: narrower columns, and targets big enough for a finger. */
+@container (max-width:560px){
+.fish thead th{min-width:0;padding:4px 0;font-size:11px}
+.fish td{padding:2px 1px}
+.fish tbody th{font-size:13px}
+.fish th:first-child{padding-right:6px}
+.fish .s{min-width:28px}
+}
+@container (max-width:340px){.fish tbody th{white-space:normal}}
+@media (pointer:coarse){
+.fish .s{line-height:36px}
+.best{min-height:40px}
+}
 `;
 
 const RENDER_MS = 2000;
@@ -487,8 +500,16 @@ svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .read b{font-weight:500}
 .note{margin:8px 0 0;font-size:12px;line-height:18px;color:var(--secondary-text-color)}
 .message{display:flex;align-items:center;justify-content:center;text-align:center;height:232px;font-size:14px;color:var(--secondary-text-color)}
-@container (max-width:560px){.bar select{flex:1 1 40%;min-width:0}.bar .days{margin-left:0;width:100%}.bar input{flex:1;min-width:0}.few{display:none!important}}
+@container (max-width:560px){.bar select{flex:1 1 40%;min-width:0}.bar .days{margin-left:0;width:100%}.bar input{flex:1;min-width:0}.few{display:none!important}select,input{font-size:16px}}
+@container (max-width:320px){.bar input{font-size:12px;padding:0 4px}}
+/* 24 numbers or arrows do not fit side by side on a phone: show every other one. The UV colours stay. */
+@container (max-width:440px){.extra>span:nth-child(even){font-size:0}.extra>span:nth-child(even) svg{visibility:hidden}}
+@media (pointer:coarse){.bar button,select,input{height:44px}.bar button{min-width:44px}}
+.plot,.axis,.extra{touch-action:pan-y}
 `;
+
+const hourAt = (x, left, width, count) => Math.max(0, Math.min(count - 1, Math.floor(((x - left) / width) * count)));
+const onTouchScreen = () => typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
 
 const PAST_FIELDS = ['temperature', 'wind', 'cloud', 'pressure', 'precipitation', 'uv', 'wind_direction'];
 const asList = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -585,6 +606,13 @@ class FishHourlyCard extends HTMLElement {
     chart.addEventListener('click', choose);
     chart.addEventListener('focusin', choose);
     chart.addEventListener('pointerover', (ev) => { if (ev.pointerType === 'mouse') choose(ev); });
+    // A bar is too thin for a finger, so sliding across the chart picks the hour under it. Up and down still scrolls the page.
+    chart.addEventListener('pointermove', (ev) => {
+      const cols = ev.pointerType !== 'mouse' && chart.querySelector('.cols')?.getBoundingClientRect();
+      if (!cols?.width) return;
+      const i = hourAt(ev.clientX, cols.left, cols.width, this._rows.length);
+      if (this._pick !== i) { this._pick = i; this._mark(); }
+    });
     chart.addEventListener('keydown', (ev) => {
       const move = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
       if (!move || this._pick == null) return;
@@ -780,6 +808,7 @@ class FishHourlyCard extends HTMLElement {
     const anyNext = rows.some((r) => r.score != null && !r.past);
     $('note').textContent = [
       isStuck(rows) ? 'The recorded weather did not change all day, so the sensors were probably stuck. Do not trust these scores.' : '',
+      onTouchScreen() ? 'Slide a finger across the chart to see each hour.' : '',
       `Dashed line: ${good}, a good score.`,
       rows.some((r) => r.t === nowAt) ? 'Upright line: now.' : '',
       anyPast && anyNext ? 'Earlier hours use recorded weather, later hours the forecast.' : anyPast ? 'From recorded weather.' : 'From the forecast.',
@@ -830,5 +859,5 @@ if (!window.customCards.some((c) => c.type === 'fish-dashboard-card')) {
 
 // Exposed for the Node tests.
 globalThis.__fishDashboard = { findSensors, readFishing, fishName, VERSION,
-  hourly: { skyEvents, hoursOfDay, addDays, scoreHour, readForecasts, readDay, bestHours, readDailyUv, uvLevel, compass, isStuck },
+  hourly: { skyEvents, hoursOfDay, addDays, scoreHour, readForecasts, readDay, bestHours, hourAt, readDailyUv, uvLevel, compass, isStuck },
 };
