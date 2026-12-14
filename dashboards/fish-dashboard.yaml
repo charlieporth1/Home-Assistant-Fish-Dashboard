@@ -1,3 +1,4 @@
+# Example: places, stations and webcams are placeholders. Copy to fish-dashboard.local.yaml and put your own entities there.
 # Fish Dashboard: Fishing Assistant scores and what affects them. Entity names are specific to this Home Assistant.
 title: Fishing
 views:

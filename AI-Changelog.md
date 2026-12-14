@@ -13,6 +13,7 @@ Changes made by Claude (AI), newest first.
 - GitHub runs HACS validation and the tests on every push.
 - **Testing:** card and installer tests pass. The deploy script was run against a stand-in server folder, not the real server.
 - **Not deployed** to the server: nothing on the dashboard itself changed.
+- **Later the same day:** replaced place, county, station and webcam names in the published files with placeholders. The real dashboard is now `dashboards/fish-dashboard.local.yaml`, which git ignores and `scripts/deploy.sh` uses when present.
 
 ## 1.3.0 (2026-12-14): Works on phones
 

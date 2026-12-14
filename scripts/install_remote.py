@@ -75,9 +75,12 @@ def main():
     store = os.path.join(config, ".storage/lovelace_resources")
 
     target = os.path.join(config, "www/fish-dashboard")
+    dash = os.path.join(project, "dashboards/fish-dashboard.local.yaml")  # the owner's own dashboard, else the example
+    if not os.path.exists(dash):
+        dash = os.path.join(project, "dashboards/fish-dashboard.yaml")
     os.makedirs(target, exist_ok=True)
     for src, dst in ((os.path.join(project, "dist/fish-dashboard-card.js"), os.path.join(target, "fish-dashboard-card.js")),
-                     (os.path.join(project, "dashboards/fish-dashboard.yaml"), os.path.join(config, "fish-dashboard.yaml"))):
+                     (dash, os.path.join(config, "fish-dashboard.yaml"))):
         shutil.copyfile(src, dst)
         os.chmod(dst, 0o644)
 

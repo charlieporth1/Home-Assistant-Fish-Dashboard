@@ -19,7 +19,7 @@ This installs two cards, which you can then add to any dashboard:
 - `custom:fish-dashboard-card`: see [its options](#use-the-card-in-another-dashboard)
 - `custom:fish-dashboard-hourly`: see [Hour by hour](#hour-by-hour)
 
-You need the [Fishing Assistant](https://github.com/bairnhard/fishing_assistant) integration. HACS does not install the full page. [dashboards/fish-dashboard.yaml](dashboards/fish-dashboard.yaml) is the author's own setup, shown as an example: its entity names need changing to yours.
+You need the [Fishing Assistant](https://github.com/bairnhard/fishing_assistant) integration. HACS does not install the full page. [dashboards/fish-dashboard.yaml](dashboards/fish-dashboard.yaml) is an example with placeholder places and stations. Copy it to `dashboards/fish-dashboard.local.yaml`, which git ignores, and change the entity names to yours. `scripts/deploy.sh` installs your copy when it exists, and the example when it does not.
 
 Use either HACS or the deploy script below, not both, or the card is loaded twice.
 
