@@ -1,0 +1,106 @@
+# Fish Dashboard: Fishing Assistant scores and what affects them. Entity names are specific to this Home Assistant.
+title: Fishing
+views:
+  - title: Fishing
+    path: fishing
+    icon: mdi:fish
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 3
+        cards:
+          - type: custom:fish-dashboard-card
+            good: 6  # same level as your fishing alerts (above 5)
+            grid_options: {columns: full}
+      - type: grid
+        cards:
+          - {type: heading, heading: Weather for fishing, icon: mdi:weather-partly-cloudy}
+          - type: entities
+            title: Now
+            show_header_toggle: false
+            grid_options: {columns: full}
+            entities:
+              - {entity: sensor.home_temperature_2, name: Air temperature}
+              - {entity: sensor.home_wind_speed_2, name: Wind}
+              - {entity: sensor.home_wind_gust_speed_2, name: Gusts}
+              - {entity: sensor.home_atmospheric_pressure, name: Air pressure}
+              - {entity: sensor.home_cloud_coverage, name: Cloud cover}
+              - {entity: sensor.home_precipitation_probability, name: Chance of rain or snow}
+              - {entity: sensor.home_precipitation_intensity, name: Rain or snow now}
+              - {entity: sensor.home_thunderstorm_probability, name: Chance of thunder}
+          - type: weather-forecast
+            entity: weather.home_2
+            name: Home (Google)
+            forecast_type: daily
+            forecast_slots: 7
+            grid_options: {columns: full}
+          - type: custom:weatheralerts-alert-card
+            entity: sensor.weatheralerts_home_county
+            title: Home county
+            show_title: true
+            display_mode: rotating
+            content_mode: compact
+            headline_source: title
+            rotation_interval: 7
+            show_when_empty: true
+            empty_message: No active alerts
+            show_icon: true
+            show_alert_count: true
+            show_navigation: true
+            grid_options: {columns: full}
+      - type: grid
+        cards:
+          - {type: heading, heading: Sun and moon, icon: mdi:weather-sunset}
+          - type: entities
+            title: Next sun and moon times
+            show_header_toggle: false
+            grid_options: {columns: full}
+            entities:
+              - {entity: sensor.sun_next_dawn, name: Dawn, format: time}
+              - {entity: sensor.sun_next_rising, name: Sunrise, format: time}
+              - {entity: sensor.sun_next_setting, name: Sunset, format: time}
+              - {entity: sensor.sun_next_dusk, name: Dusk, format: time}
+              - {type: divider}
+              - {entity: sensor.astroweather_backyard_moon_next_rising, name: Moonrise, format: time}
+              - {entity: sensor.outside_astroweather_backyard_moon_next_transit, name: Moon overhead, format: time}
+              - {entity: sensor.astroweather_backyard_moon_next_setting, name: Moonset, format: time}
+              - {entity: sensor.moon_phase, name: Moon phase}
+              - {entity: sensor.astroweather_backyard_moon_next_new_moon, name: New moon, format: date}
+              - {entity: sensor.astroweather_backyard_moon_next_full_moon, name: Full moon, format: date}
+          - type: history-graph
+            title: Air pressure, 3 days
+            hours_to_show: 72
+            grid_options: {columns: full}
+            entities: [{entity: sensor.home_atmospheric_pressure, name: Home}]
+      - type: grid
+        cards:
+          - {type: heading, heading: History and alerts, icon: mdi:bell-outline}
+          - type: statistics-graph
+            title: Daily score, last 90 days (Home Lake)
+            chart_type: line
+            period: day
+            days_to_show: 90
+            stat_types: [max]
+            hide_legend: false
+            grid_options: {columns: full}
+            entities:
+              - {entity: sensor.home_walleye_fishing_score, name: Walleye}
+              - {entity: sensor.home_largemouth_bass_fishing_score, name: Largemouth bass}
+              - {entity: sensor.home_trout_fishing_score, name: Trout}
+          - type: entities
+            title: Fishing alerts
+            show_header_toggle: false
+            grid_options: {columns: full}
+            entities:
+              - {entity: automation.alert_today_fishing_forecast_alert, name: Today, secondary_info: last-triggered}
+              - {entity: automation.alert_fishing_forecast_alert_tomorrow, name: Tomorrow, secondary_info: last-triggered}
+              - {entity: automation.alert_fishing_forecast_alert_tomorrow_test, name: Tomorrow (test), secondary_info: last-triggered}
+              - {entity: automation.alert_next_2_day_fishing_forecast_alert, name: In 2 days, secondary_info: last-triggered}
+              - {entity: automation.alert_next_3_day_fishing_forecast_alert, name: In 3 days, secondary_info: last-triggered}
+              - {entity: automation.alert_next_4_day_fishing_forecast_alert_2, name: In 4 days, secondary_info: last-triggered}
+              - {entity: automation.alert_next_5_day_fishing_forecast_alert, name: In 5 days, secondary_info: last-triggered}
+              - {entity: automation.alert_fishing_forecast_alert_next_6_day, name: In 6 days, secondary_info: last-triggered}
+              - {entity: automation.alert_fishing_forecast_alert_next_7_day, name: In 7 days, secondary_info: last-triggered}
+              - {entity: automation.restart_fishing_assistant, name: Restart Fishing Assistant, secondary_info: last-triggered}
+              - {entity: update.fishing_assistant_update, name: Fishing Assistant update}
