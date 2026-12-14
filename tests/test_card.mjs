@@ -12,7 +12,7 @@ globalThis.HTMLElement = FakeElement;
 globalThis.window = globalThis;
 globalThis.document = { hidden: false, addEventListener() {}, removeEventListener() {} };
 globalThis.customElements = { define: (n, c) => defined.set(n, c), get: (n) => defined.get(n) };
-new Function(readFileSync(new URL('../www/fish-dashboard/fish-dashboard-card.js', import.meta.url), 'utf8'))();
+new Function(readFileSync(new URL('../dist/fish-dashboard-card.js', import.meta.url), 'utf8'))();
 const fish = globalThis.__fishDashboard;
 const Card = defined.get('fish-dashboard-card');
 
@@ -147,4 +147,10 @@ test('a finger on the hourly chart picks the hour under it, and stays inside the
   assert.deepEqual([at(40), at(49), at(51), at(165), at(279)], [0, 0, 1, 12, 23]);
   assert.deepEqual([at(-100), at(280), at(999)], [0, 23, 23]);
   assert.equal(hourly.hourAt(279, 40, 240, 23), 22); // the day the clocks go forward
+});
+
+test('cards added from the card picker start with a setup they accept', () => {
+  const hass = { states: { 'sensor.a': {}, 'weather.lake': {} } };
+  for (const C of defined.values()) new C().setConfig(C.getStubConfig(hass));
+  assert.deepEqual(defined.get('fish-dashboard-hourly').getStubConfig(hass).forecast, ['weather.lake']);
 });

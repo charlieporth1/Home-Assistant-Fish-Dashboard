@@ -1,8 +1,27 @@
 # Fish Dashboard
 
+![Fish Dashboard icon](images/icon.png)
+
+[![HACS: custom repository](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](#install-with-hacs)
+
 A standalone Home Assistant dashboard for [Fishing Assistant](https://github.com/bairnhard/fishing_assistant): which fish score best this week, when to go, and the weather, sun and moon behind it.
 
-It is the Fishing page of Weather Hub (`../ha-weather-dashbaord`) as its own project. It does not need Weather Hub, and both can be installed together.
+It is the Fishing page of [Weather Hub](https://github.com/charlieporth1/Home-Assistant-Weather-Dashbaord) as its own project. It does not need Weather Hub, and both can be installed together.
+
+## Install with HACS
+
+1. In Home Assistant open **HACS**, then **⋮ → Custom repositories**.
+2. Enter `https://github.com/charlieporth1/Home-Assistant-Fish-Dashboard`, choose type **Dashboard** and select **Add**.
+3. Open **Fish Dashboard** in the HACS list, select **Download**, then reload the browser.
+
+This installs two cards, which you can then add to any dashboard:
+
+- `custom:fish-dashboard-card`: see [its options](#use-the-card-in-another-dashboard)
+- `custom:fish-dashboard-hourly`: see [Hour by hour](#hour-by-hour)
+
+You need the [Fishing Assistant](https://github.com/bairnhard/fishing_assistant) integration. HACS does not install the full page. [dashboards/fish-dashboard.yaml](dashboards/fish-dashboard.yaml) is the author's own setup, shown as an example: its entity names need changing to yours.
+
+Use either HACS or the deploy script below, not both, or the card is loaded twice.
 
 ## What it shows
 
@@ -62,13 +81,20 @@ past:                          # sensors with long-term statistics; the first th
 
 Everything else is built into Home Assistant. The entity names in `dashboards/fish-dashboard.yaml` belong to this installation; change them for another one. The score card itself finds its sensors without any names.
 
-## Install
+## Install the whole dashboard
 
 ```bash
 scripts/deploy.sh
 ```
 
-This connects to the server over Tailscale with your SSH key and needs passwordless `sudo` there. It:
+This connects to your server with your SSH key and needs passwordless `sudo` there. Home Assistant must run in Docker. Set `HA_HOST` and `HA_CONFIG_DIR`, or keep them in `scripts/deploy.local`, which git ignores:
+
+```bash
+: "${HA_HOST:=user@homeassistant.local}"
+: "${HA_CONFIG_DIR:=/path/to/ha-config}"
+```
+
+It:
 
 1. copies the card to `www/fish-dashboard/` and the dashboard to `fish-dashboard.yaml`
 2. adds the `fish-dashboard` dashboard to `configuration.yaml` and the card to `.storage/lovelace_resources`, each with a dated `.bak-…` copy first
@@ -79,12 +105,13 @@ Then open `/fish-dashboard/fishing`, or **Fishing** in the sidebar.
 
 | Variable | Use |
 |---|---|
-| `HA_HOST`, `HA_CONTAINER`, `HA_CONFIG_DIR` | Install somewhere else |
+| `HA_HOST`, `HA_CONFIG_DIR` | SSH target and config folder there (required) |
+| `HA_CONTAINER` | Docker container name (default `home-assistant`) |
 | `NO_RESTART=1` | Install, but leave the restart to you |
 
 ### By hand
 
-Copy the two files as above, add the resource `/local/fish-dashboard/fish-dashboard-card.js` (JavaScript module), add this to `configuration.yaml` and restart:
+Copy `dist/fish-dashboard-card.js` to `www/fish-dashboard/` and `dashboards/fish-dashboard.yaml` to `fish-dashboard.yaml` in the config folder, add the resource `/local/fish-dashboard/fish-dashboard-card.js` (JavaScript module), add this to `configuration.yaml` and restart:
 
 ```yaml
 lovelace:

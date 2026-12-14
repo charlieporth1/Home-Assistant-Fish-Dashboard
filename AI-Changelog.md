@@ -2,6 +2,18 @@
 
 Changes made by Claude (AI), newest first.
 
+## 1.4.0 (2026-12-14): Icon and HACS support
+
+**Request:** Give both plugins an icon, and publish both to HACS.
+
+- New icon in `images/` (SVG and PNG), shown in the README. HACS has no icon setting for dashboard cards, so its list keeps a standard one.
+- Installable with HACS as a custom repository: `hacs.json`, and the card moved from `www/` to `dist/`. Its address on a server set up with the deploy script is unchanged.
+- Both cards now start with a working setup when added from the card picker.
+- `scripts/deploy.sh` no longer contains a server address. It reads `HA_HOST` and `HA_CONFIG_DIR`, or `scripts/deploy.local`, which git ignores.
+- GitHub runs HACS validation and the tests on every push.
+- **Testing:** card and installer tests pass. The deploy script was run against a stand-in server folder, not the real server.
+- **Not deployed** to the server: nothing on the dashboard itself changed.
+
 ## 1.3.0 (2026-12-14): Works on phones
 
 **Request:** Make both dashboards work on mobile.

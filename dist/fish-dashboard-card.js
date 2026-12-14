@@ -7,7 +7,7 @@
  *
  * No network requests of its own: everything comes from Home Assistant.
  */
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -522,6 +522,10 @@ class FishHourlyCard extends HTMLElement {
     this._forecast = new Map();
     this._daily = null;
     this._onVisibility = () => { if (!document.hidden) this._refresh(); };
+  }
+
+  static getStubConfig(hass) {
+    return { forecast: [Object.keys(hass?.states || {}).find((id) => id.startsWith('weather.')) || 'weather.home'] };
   }
 
   setConfig(config) {

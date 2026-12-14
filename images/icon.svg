@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fish Dashboard">
+  <defs><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17a398"/><stop offset="1" stop-color="#075566"/></linearGradient></defs>
+  <rect width="512" height="512" rx="112" fill="url(#lake)"/>
+  <path d="M190 166c24-44 78-56 118-34l-14 52z" fill="#f28a1b"/>
+  <path d="M338 232l98-74c14-10 28 2 24 18-12 46-12 78 0 124 4 16-10 28-24 18l-98-74z" fill="#f28a1b"/>
+  <path d="M52 238c48-64 112-92 176-92 66 0 120 38 154 92-34 54-88 92-154 92-64 0-128-28-176-92z" fill="#ffb938"/>
+  <path d="M200 170c30 42 30 94 0 136" fill="none" stroke="#f28a1b" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="134" cy="220" r="19" fill="#073b47"/>
+  <path d="M72 396q46-38 92 0t92 0 92 0 92 0" fill="none" stroke="#a6f0e6" stroke-width="26" stroke-linecap="round"/>
+</svg>

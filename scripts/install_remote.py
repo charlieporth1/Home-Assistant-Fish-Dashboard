@@ -76,7 +76,7 @@ def main():
 
     target = os.path.join(config, "www/fish-dashboard")
     os.makedirs(target, exist_ok=True)
-    for src, dst in ((os.path.join(project, "www/fish-dashboard/fish-dashboard-card.js"), os.path.join(target, "fish-dashboard-card.js")),
+    for src, dst in ((os.path.join(project, "dist/fish-dashboard-card.js"), os.path.join(target, "fish-dashboard-card.js")),
                      (os.path.join(project, "dashboards/fish-dashboard.yaml"), os.path.join(config, "fish-dashboard.yaml"))):
         shutil.copyfile(src, dst)
         os.chmod(dst, 0o644)
