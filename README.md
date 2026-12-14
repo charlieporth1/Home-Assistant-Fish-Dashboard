@@ -9,6 +9,7 @@ It is the Fishing page of Weather Hub (`../ha-weather-dashbaord`) as its own pro
 | Section | Contents |
 |---|---|
 | Scores | Each place: the best day this week, then every fish with 7 days of scores (0 to 10) and its next best hours. Best fish first; scores of 6 or more are outlined. Select a score to open its sensor |
+| Hour by hour | One fish's score for every hour of a day. Step back into the past or forward into the forecast |
 | Weather for fishing | Temperature, wind, air pressure, cloud, rain and thunder now; 7-day forecast; weather alerts |
 | Sun and moon | Dawn to dusk, moonrise, moon overhead, moonset, moon phase, next new and full moon; air pressure over 3 days |
 | History and alerts | Daily scores over 90 days for three fish; on/off switches for the fishing alert automations |
@@ -20,6 +21,32 @@ New fish and places added in Fishing Assistant appear by themselves.
 - Fishing Assistant uses **air temperature** in place of water temperature, so scores sit near 0 in a cold winter. They say nothing about ice fishing or ice safety.
 - It downloads weather separately for every fish, and some downloads time out. Those fish show dashes, not 0, until a later update (it tries every 30 minutes).
 - A warning appears when a place's time zone is more than 4 hours from Home Assistant's. That usually means a wrong coordinate, such as a missing minus sign.
+
+## Hour by hour
+
+Pick a place, a fish and a day. The arrows move one day, the date box jumps to any day, and the left and right arrow keys move by hour, on into the next day. Select an hour for its weather and what else counts.
+
+- **Past:** from recorded hourly weather, as far back as Home Assistant has it (September 7, 2026 here). Hours without a recording show a dash.
+- **Future:** about 6 days. Google covers the first 24 hours; after that the National Weather Service forecast leaves out cloud, rain amount and air pressure, so those are estimated and the chart says so.
+- Fishing Assistant publishes only daily averages. The chart repeats its formula for each hour, and the tests compare it with Fishing Assistant's own output. The weather comes from your own weather entities rather than Open-Meteo, so a day's hours may not average to exactly its daily score.
+- Past scores are recalculated from what the weather was. They are not the forecast shown at the time.
+- Every place uses the same weather entities. A spot far from home needs its own card with nearby ones.
+- Nothing is sent to a new service. Sun and moon times are worked out in the browser.
+- Fishing Assistant's formula could change in an update. The chart would need the same change.
+
+```yaml
+type: custom:fish-dashboard-hourly
+fish: walleye                  # shown first (Fishing Assistant's own name)
+place: Home                    # shown first
+good: 6                        # height of the dashed line
+forecast: [weather.home_2, weather.home_airport]   # first one with a value for an hour wins
+past:                          # sensors with long-term statistics; the first three are needed
+  temperature: sensor.home_temperature_2
+  wind: sensor.home_wind_speed_2
+  cloud: sensor.home_cloud_coverage
+  pressure: sensor.home_atmospheric_pressure
+  precipitation: sensor.home_precipitation_intensity
+```
 
 ## Needs
 

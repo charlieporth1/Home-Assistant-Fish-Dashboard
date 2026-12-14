@@ -2,6 +2,16 @@
 
 Changes made by Claude (AI), newest first.
 
+## 1.1.0 (2026-12-13): Hour-by-hour chart, first deployment
+
+**Request:** An hourly chart for both fishing dashboards that can go into the future and the past; deploy both to the server.
+
+- New card `custom:fish-dashboard-hourly`.
+- The hourly fishing chart: choose a place, fish and day; step by day or hour, or jump to a date. The past uses recorded weather, the future about 6 days of forecasts.
+- Repeats Fishing Assistant's hourly formula, which it uses but does not publish. Nothing is sent to a new service.
+- **Testing:** hourly scores, sun and moon events match the output of Fishing Assistant's own code for 16 days of made-up weather (`tests/fishing_assistant_hours.json`). Rendered in a local Home Assistant at desktop and phone widths with a copy of the recorded weather and made-up forecasts. Fixed from that: coordinates in the weather service's entity name reached the chart's note, and the highest bar was drawn too short.
+- **Deployed** to the server on 2026-12-13 with one restart for both dashboards; configuration check passed. The live page was not viewed while signed in.
+
 ## 1.0.0 (2026-12-13): Port from Weather Hub
 
 **Request:** Port the fishing dashboard to `../ha-fish-dashboard`.
@@ -10,4 +20,3 @@ Changes made by Claude (AI), newest first.
 - The card holds only the fishing part of the hub card. Weather Hub's other cards were replaced with built-in Home Assistant cards; the air pressure graph is now `history-graph` instead of `mini-graph-card`.
 - Fixed while porting: each place's table keeps its own sideways scroll position when scores update.
 - **Testing:** card and installer tests pass. Rendered on a local test Home Assistant at desktop and phone widths with made-up scores, next to the Weather Hub card.
-- **Not deployed** to the server.
