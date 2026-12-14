@@ -16,6 +16,7 @@ views:
           - type: custom:fish-dashboard-hourly
             good: 6
             fish: walleye  # shown first
+            now: weather.home_2  # UV and wind at this moment
             forecast: [weather.home_2, weather.home_airport]  # Google for the first day, then the National Weather Service
             past:
               temperature: sensor.home_temperature_2
@@ -23,6 +24,8 @@ views:
               cloud: sensor.home_cloud_coverage
               pressure: sensor.home_atmospheric_pressure
               precipitation: sensor.home_precipitation_intensity
+              uv: sensor.home_uv_index_2
+              wind_direction: sensor.openweathermap_wind_bearing
             grid_options: {columns: full}
       - type: grid
         cards:
