@@ -10,7 +10,7 @@ Changes made by Claude (AI), newest first.
 - Past values come from recorded UV (Google) and wind direction (OpenWeatherMap). The forecast has hourly UV for 24 hours, then only each day's highest; wind direction covers the whole forecast.
 - A day whose recorded weather never changed now gets a warning. October 4, 2026 is one.
 - **Testing:** card and installer tests pass. Rendered in a local Home Assistant at desktop and phone widths, light and dark, with a copy of the recorded weather and made-up forecasts.
-DEPLOYED
+- **Deployed** to the server on 2026-12-13 with one restart for both dashboards. The live page was not viewed while signed in.
 
 ## 1.1.0 (2026-12-13): Hour-by-hour chart, first deployment
 
