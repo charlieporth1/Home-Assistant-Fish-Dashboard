@@ -2,6 +2,16 @@
 
 Changes made by Claude (AI), newest first.
 
+## 1.2.0 (2026-12-13): UV and wind direction
+
+**Request:** Add UV indicators and wind direction to both fishing dashboards.
+
+- The hourly chart shows UV and wind for this moment, a UV row and a wind arrow row under the hours, and both in the selected hour's details. They do not change the score.
+- Past values come from recorded UV (Google) and wind direction (OpenWeatherMap). The forecast has hourly UV for 24 hours, then only each day's highest; wind direction covers the whole forecast.
+- A day whose recorded weather never changed now gets a warning. October 4, 2026 is one.
+- **Testing:** card and installer tests pass. Rendered in a local Home Assistant at desktop and phone widths, light and dark, with a copy of the recorded weather and made-up forecasts.
+DEPLOYED
+
 ## 1.1.0 (2026-12-13): Hour-by-hour chart, first deployment
 
 **Request:** An hourly chart for both fishing dashboards that can go into the future and the past; deploy both to the server.
